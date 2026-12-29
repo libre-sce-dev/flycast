@@ -11,8 +11,23 @@ SCRIPT_DIR="$(dirname "${SCRIPT_PATH}")"
 PATCHDIR="${SCRIPT_DIR}/patches"
 ASSETDIR="${SCRIPT_DIR}/sce_sys"
 
-if [[ -z "$PS4_HOMEBREW_SDK" ]]; then
-    echo "error: PS4_HOMEBREW_SDK is not set"
+# The console: the first argument, ps4 or ps5
+CONSOLE="${1:-ps4}"
+case "${CONSOLE}" in
+    ps4)
+        TOOLCHAIN="orbis.sh"
+        ;;
+    ps5)
+        TOOLCHAIN="prospero.sh"
+        ;;
+    *)
+        echo "usage: $0 [ps4|ps5]"
+        exit 1
+        ;;
+esac
+
+if [[ -z "${LIBRE_SCE_SDK}" ]]; then
+    echo "error: LIBRE_SCE_SDK is not set"
     exit 1
 fi
 
@@ -31,7 +46,7 @@ if ! command -v git >/dev/null; then
     exit 1
 fi
 
-source "${PS4_HOMEBREW_SDK}/toolchain/orbis.sh" || exit 1
+source "${LIBRE_SCE_SDK}/toolchain/${TOOLCHAIN}" || exit 1
 
 TEMPDIR=$(mktemp -d)
 trap 'rm -rf -- "$TEMPDIR"' EXIT
@@ -59,11 +74,13 @@ git -C core/deps/tinygettext submodule update -q --init --depth 1 || exit 1
 for P in "${PATCHDIR}"/*.patch; do
     git apply "${P}" || exit 1
 done
-cp -r "${ASSETDIR}" shell/orbis/ || exit 1
+cp -r "${ASSETDIR}" "${SRCDIR}/" || exit 1
 
 "${CMAKE}" -S "${SRCDIR}" -B "${BUILDDIR}" \
            -DCMAKE_BUILD_TYPE=Release \
            -DCMAKE_VERBOSE_MAKEFILE=OFF \
+           -DCMAKE_PROJECT_flycast_INCLUDE="${SCRIPT_DIR}/sce.cmake" \
+           -DUSE_HOST_SDL=ON \
            -DUSE_VULKAN=ON \
            -DUSE_BREAKPAD=OFF \
            -DUSE_ALSA=OFF \
@@ -75,4 +92,4 @@ cp -r "${ASSETDIR}" shell/orbis/ || exit 1
 
 "${CMAKE}" --build "${BUILDDIR}" -j "$(getconf _NPROCESSORS_ONLN)" || exit 1
 
-mv -f "${BUILDDIR}"/shell/orbis/*.pkg "${SCRIPT_DIR}/" || exit 1
+mv -f "${BUILDDIR}"/*.pkg "${SCRIPT_DIR}/flycast-${CONSOLE}.pkg" || exit 1

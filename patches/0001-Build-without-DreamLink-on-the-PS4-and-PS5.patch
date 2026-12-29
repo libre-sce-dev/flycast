@@ -1,0 +1,16 @@
+DreamLink, for Dreamcast accessories on USB, needs libusb, which the consoles do
+not have. Flycast has no option to leave it out.
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index fee2357..30f27ed 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -499,7 +499,7 @@ if(NOT LIBRETRO)
+ 	endif()
+ 
+ 	if(NOT ANDROID AND NOT IOS)
+-		if (NOT NINTENDO_SWITCH)
++		if (NOT NINTENDO_SWITCH AND NOT SCE)
+ 			# DreamLink enabled for non-mobile Linux, MacOS, and Windows
+ 			target_compile_definitions(${PROJECT_NAME} PRIVATE USE_DREAMLINK_DEVICES=1)
+ 			set(USE_DREAMLINK_DEVICES ON) # Must be set before adding core/sdl

@@ -1,33 +1,35 @@
-# Flycast for PS4
+# Flycast for the PS4 and PS5
 
 A port of [Flycast](https://github.com/flyinghead/flycast), the Sega Dreamcast,
-Naomi and Atomiswave emulator, to the PS4. This repository holds the patches
-against upstream Flycast, the package assets, and a script that builds the pkg.
-Tested on PS4 Pro and PS5.
+Naomi and Atomiswave emulator, to the PS4 and PS5.
 
 ## Download
-Prebuilt pkgs are on the [releases](https://github.com/ps4-homebrew-dev/flycast/releases) page.
+Prebuilt pkgs are on the [releases](../../releases)
+page, and every CI build has one as an artifact.
 
 ## Building
-You need git, cmake, and the
-[PS4 homebrew SDK](https://github.com/ps4-homebrew-dev/sdk) with the
-[pacbrew](https://github.com/ps4-homebrew-dev/pacbrew) packages:
-
+With the LibreSCE SDK and its libraries installed, which are in the
+[releases of pacbrew](https://github.com/libre-sce-dev/pacbrew/releases):
 ```sh
-wget https://github.com/ps4-homebrew-dev/pacbrew/releases/latest/download/ps4-homebrew-dev.tar.gz
-sudo tar xf ps4-homebrew-dev.tar.gz -C /
-PS4_HOMEBREW_SDK=/opt/ps4-homebrew-sdk ./build.sh
+export LIBRE_SCE_SDK=/opt/libre-sce-sdk
+./build.sh ps4
+./build.sh ps5
 ```
+This fetches Flycast, and makes `flycast-ps4.pkg` or `flycast-ps5.pkg`. Set
+`FLYCAST_VER` to build another Flycast revision.
 
-The script fetches Flycast, applies the patches in `patches/`, and leaves the
-pkg next to `build.sh`. Set `FLYCAST_VER` to build another Flycast revision.
+Flycast is built with three small patches: one leaves out DreamLink, and two make
+the emulation of the CPU faster. What else the consoles need is in `sce.cmake`, which is added to its `CMakeLists.txt`,
+`sce_main.cpp`, which starts it, and `sce_vmem.cpp`, for the address space of the
+Dreamcast.
 
-## Notes
-- Use the Vulkan renderer.
+## Usage
+- Put your games on USB.
+- Settings are kept in `/download0/.config/flycast`, saves and states in
+  `/download0/.data/flycast`.
+- Vulkan is used by default.
 - On a PS4 Pro, Flycast runs in Pro mode.
-- Settings and saves are stored in `/download0` (`.config/flycast` and
-  `.data/flycast`). Earlier versions used `/temp0`, which is not carried over.
-- Put your games on USB
+- Flycast's log is in the kernel log (klog).
 
 ## License
 The patches and scripts here are under the same license as Flycast, the
