@@ -4,7 +4,7 @@ VER="${FLYCAST_VER:-7adbf3caef251b153e348df3f469a0f35878339d}"
 URL="https://github.com/flyinghead/flycast.git"
 
 SUBMODULES=(libchdr rcheevos asio xbyak libjuice websocketpp tinygettext
-	    Vulkan-Headers VulkanMemoryAllocator glslang freetype)
+	    Vulkan-Headers VulkanMemoryAllocator glslang freetype DreamPicoPort-API)
 
 SCRIPT_PATH="$(realpath "${BASH_SOURCE[0]}")"
 SCRIPT_DIR="$(dirname "${SCRIPT_PATH}")"

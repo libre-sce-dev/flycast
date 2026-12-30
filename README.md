@@ -18,10 +18,13 @@ export LIBRE_SCE_SDK=/opt/libre-sce-sdk
 This fetches Flycast, and makes `flycast-ps4.pkg` or `flycast-ps5.pkg`. Set
 `FLYCAST_VER` to build another Flycast revision.
 
-Flycast is built with three small patches: one leaves out DreamLink, and two make
-the emulation of the CPU faster. What else the consoles need is in `sce.cmake`, which is added to its `CMakeLists.txt`,
+Flycast is built with two small patches, which make the emulation of the CPU faster.
+What else the consoles need is in `sce.cmake`, which is added to its `CMakeLists.txt`,
 `sce_main.cpp`, which starts it, and `sce_vmem.cpp`, for the address space of the
 Dreamcast.
+
+DreamLink, for Dreamcast accessories on USB, is built, but does not work yet: SDL
+only shows the controllers of the consoles, and Flycast looks for others there.
 
 ## Usage
 - Put your games on USB.
