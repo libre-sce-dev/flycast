@@ -50,7 +50,7 @@ function(sce_add_pkg)
     else()
         prospero_add_pkg(${package}
             TITLE_ID FLYH50001
-            VERSION 02.007.001
+            VERSION 02.071.000
         )
     endif()
 endfunction()
