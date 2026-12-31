@@ -9,9 +9,6 @@ foreach(lang C CXX)
     set(OpenMP_${lang}_LIB_NAMES omp)
 endforeach()
 
-find_package(PkgConfig REQUIRED)
-pkg_check_modules(EGL REQUIRED egl)
-
 # SDL2main has main(), which calls the SDL_main() of sce_main.cpp, which calls
 # Flycast's own. SDL would otherwise rename that one too.
 set_source_files_properties(core/linux-dist/main.cpp PROPERTIES
@@ -38,7 +35,7 @@ function(sce_add_pkg)
         # Settings, saves and states (MiB)
         DOWNLOAD_DATA_SIZE 1024
         ASSETS sce_sys
-        MODULES libEGL.so.1 libGL.so.1 libgallium-${EGL_VERSION}.so libvulkan.so.1
+        MODULES libvulkan.so.1
     )
     if(ORBIS)
         orbis_add_pkg(${package}

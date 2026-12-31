@@ -30,7 +30,7 @@ only shows the controllers of the consoles, and Flycast looks for others there.
 - Put your games on USB.
 - Settings are kept in `/download0/.config/flycast`, saves and states in
   `/download0/.data/flycast`.
-- Vulkan is used by default.
+- Only Vulkan is supported, not OpenGL.
 - On a PS4 Pro, Flycast runs in Pro mode.
 - Flycast's log is in the kernel log (klog).
 

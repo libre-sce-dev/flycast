@@ -82,6 +82,7 @@ cp -r "${ASSETDIR}" "${SRCDIR}/" || exit 1
            -DCMAKE_PROJECT_flycast_INCLUDE="${SCRIPT_DIR}/sce.cmake" \
            -DUSE_HOST_SDL=ON \
            -DUSE_VULKAN=ON \
+           -DUSE_OPENGL=OFF \
            -DUSE_BREAKPAD=OFF \
            -DUSE_ALSA=OFF \
            -DUSE_LIBAO=OFF \

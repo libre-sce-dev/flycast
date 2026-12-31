@@ -19,7 +19,7 @@ int flycast_main(int argc, char **argv);
 
 
 /**
- * The first start makes a config that selects Vulkan and the whole screen.
+ * The first start makes a config that selects the whole screen.
  * SDL sets XDG_CONFIG_HOME, and creates that folder.
  **/
 static void
@@ -37,7 +37,7 @@ init_config(void) {
 
   snprintf(path, sizeof(path), "%s/flycast/emu.cfg", config);
   if((file=fopen(path, "wx"))) {
-    fputs("[config]\npvr.rend = 4\n\n[window]\nfullscreen = yes\n", file);
+    fputs("[window]\nfullscreen = yes\n", file);
     fclose(file);
   }
 }
