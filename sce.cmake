@@ -17,9 +17,9 @@ pkg_check_modules(EGL REQUIRED egl)
 set_source_files_properties(core/linux-dist/main.cpp PROPERTIES
     COMPILE_DEFINITIONS "main=flycast_main;SDL_MAIN_HANDLED")
 
-# Three functions are in sce_vmem.cpp instead
+# One function is in sce_vmem.cpp instead
 set_source_files_properties(core/linux/posix_vmem.cpp PROPERTIES
-    COMPILE_DEFINITIONS "mmap=sce_mmap;reset_mem=posix_reset_mem;ondemand_page=posix_ondemand_page")
+    COMPILE_DEFINITIONS "reset_mem=posix_reset_mem")
 
 # When the target is there. build.sh puts sce_sys/ in the source directory.
 function(sce_add_pkg)
